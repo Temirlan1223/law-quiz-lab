@@ -7,7 +7,7 @@ node_modules/
 Thumbs.db
 
 # Local build archives and temporary patch/test helpers
-mim-quiz*.zip
+law-quiz*.zip
 fix-*.cjs
 patch-*.cjs
 test-parser.html
