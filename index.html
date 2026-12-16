@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Тренажёр по основам права: 102 вопроса из загруженного файла. Формулировки и варианты ответов оставлены на казахском языке.">
+  <title>Право — Quiz Lab</title>
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles/theme.css">
+  <link rel="stylesheet" href="./styles/main.css">
+  <link rel="stylesheet" href="./styles/responsive.css">
+  <link rel="stylesheet" href="./styles/premium.css">
+  <link rel="stylesheet" href="./styles/intro.css">
+  <link rel="stylesheet" href="./styles/language-switch.css">
+</head>
+<body>
+  <div class="intro-screen" role="status" aria-label="Право Quiz Lab — запуск сайта" aria-live="polite">
+    <div class="intro-orbit intro-orbit-one" aria-hidden="true"></div>
+    <div class="intro-orbit intro-orbit-two" aria-hidden="true"></div>
+    <div class="intro-content">
+      <div class="intro-emblem" aria-hidden="true"><span>LAW</span></div>
+      <p class="intro-kicker">ОСНОВЫ ПРАВА · QUIZ LAB</p>
+      <h1 class="intro-title">LAW <span>QUIZ LAB</span></h1>
+      <p class="intro-subtitle">Интерактивный тренажёр по основам права</p>
+      <div class="intro-loader" aria-hidden="true"><span></span></div>
+      <div class="intro-footer" aria-hidden="true"><span>САМОСТОЯТЕЛЬНАЯ ПОДГОТОВКА</span><span>01 / 01</span></div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">LAW</div>
+        <div class="brand-copy"><strong>LAW · QUIZ LAB</strong><small>Тренажёр по основам права</small></div>
+      </div>
+      <div class="topbar-controls">
+        <div class="language-switch" role="group" aria-label="Язык интерфейса">
+          <button class="language-btn" id="languageKkBtn" type="button" aria-pressed="false">ҚАЗ</button>
+          <button class="language-btn active" id="languageRuBtn" type="button" aria-pressed="true">РУС</button>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить тему"></button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">Основы права · самостоятельная подготовка</span>
+      <h1>Проверь знания по праву.<br>Пройди все 102 вопроса.</h1>
+      <p>Выбирай вариант ответа, открывай подсказку с правильным вариантом и возвращайся к тесту с того же места. Прогресс сохраняется автоматически. Вопросы и ответы оставлены на казахском, как в исходном файле.</p>
+      <div class="hero-stats">
+        <div class="stat"><strong id="totalCount">102</strong><span>вопросов в базе</span></div>
+        <div class="stat"><strong>4</strong><span>раздела</span></div>
+        <div class="stat"><strong>5</strong><span>вариантов ответа</span></div>
+      </div>
+      <div id="bankInfo" class="footer-note" style="text-align:left;margin-top:15px">102 вопроса · 4 раздела · вопросы на казахском языке</div>
+    </section>
+
+    <div class="section-heading">
+      <div><h2>Выбери раздел</h2><p>Прогресс ответов отображается на каждой карточке</p></div>
+    </div>
+    <nav class="part-selector" id="partSelector" aria-label="Выбор раздела теста"></nav>
+    <div id="dataNotice" class="data-notice" hidden></div>
+
+    <section class="view-switch" aria-label="Режим прохождения">
+      <div class="view-switch-copy"><strong>Формат прохождения</strong><span>Выбери, как удобнее отвечать</span></div>
+      <div class="view-switch-buttons" role="group" aria-label="Режим отображения вопросов">
+        <button class="view-mode-btn active" id="listModeBtn" type="button" aria-pressed="true">☷ Список</button>
+        <button class="view-mode-btn" id="cardModeBtn" type="button" aria-pressed="false">▣ Карточки</button>
+      </div>
+    </section>
+
+    <section class="quiz-toolbar" aria-label="Прогресс теста">
+      <div class="toolbar">
+        <div class="counter-block">
+          <div class="counter-icon">◎</div>
+          <div class="counter-copy"><strong id="questionCounter">Вопрос 1 / 26</strong><small><span id="answeredCount">0</span> из <span id="totalCountToolbar">26</span> ответов выбрано</small></div>
+        </div>
+        <div class="toolbar-actions">
+          <button class="action-btn" id="randomBtn" type="button"><span>⤨</span> Случайный</button>
+          <button class="action-btn" id="resetBtn" type="button"><span>↻</span> Сбросить</button>
+          <button class="action-btn primary" id="checkPartBtn" type="button"><span>✓</span> Проверить раздел</button>
+        </div>
+      </div>
+      <div class="progress-row"><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="progress-text" id="progressText">0% завершено</span></div>
+    </section>
+
+    <div class="result-panel" id="resultPanel" role="status"><strong>Результат раздела</strong><div id="resultText"></div></div>
+    <main id="questionContainer" class="question-container" aria-live="polite"></main>
+    <nav class="card-navigation" id="cardNavigation" aria-label="Навигация по вопросам" hidden>
+      <button class="card-nav-btn" id="prevQuestionBtn" type="button">← Назад</button>
+      <div class="card-nav-center"><strong id="cardPosition">1 / 26</strong><span id="cardAnswered">0 отвечено</span></div>
+      <button class="card-nav-btn next" id="nextQuestionBtn" type="button">Далее →</button>
+    </nav>
+    <div class="loading-state" id="loadingState"><div class="spinner"></div><p>Загружаю вопросы…</p></div>
+    <div class="error-state" id="errorState" hidden><p class="error-message"></p></div>
+    <p class="footer-note">Право Quiz Lab · Работает локально и на GitHub Pages · Прогресс хранится в этом браузере</p>
+  </div>
+
+  <button class="top-btn" id="topBtn" type="button" aria-label="Наверх"></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+</html>

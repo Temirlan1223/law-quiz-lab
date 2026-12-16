@@ -1,0 +1,39 @@
+@media (max-width: 900px) {
+  .app-shell { width: min(100% - 28px, 760px); }
+  .hero { padding: 26px 24px; }
+  .part-selector { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  html { scroll-padding-top: 12px; }
+  .app-shell { width: min(100% - 20px, 540px); padding-bottom: 36px; }
+  .topbar { padding: 14px 0; }
+  .brand-mark { width: 38px; height: 38px; }
+  .brand-copy small { display: none; }
+  .hero { padding: 22px 18px; border-radius: 20px; margin-top: 14px; }
+  .hero h1 { font-size: clamp(25px, 8vw, 34px); }
+  .hero p { font-size: 14px; }
+  .hero-stats { gap: 10px; }
+  .stat { padding: 10px 12px; min-width: 0; flex: 1; }
+  .part-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .part-btn { min-height: 58px; padding: 10px 12px; }
+  .toolbar { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .toolbar-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .toolbar-actions button { width: 100%; }
+  .question-card { padding: 17px 15px; border-radius: 17px; }
+  .question-header { gap: 8px; }
+  .question-text { font-size: 17px; line-height: 1.55; }
+  .hint-btn { min-width: 44px; min-height: 44px; padding: 9px 11px; }
+  .hint-btn span { display: none; }
+  .option { padding: 12px 10px; gap: 9px; align-items: flex-start; }
+  .option-marker { flex: 0 0 27px; width: 27px; height: 27px; }
+  .option-text { font-size: 14px; }
+  .explanation { padding: 14px; }
+  .footer-note { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+@media (max-width: 600px) {
+  .action-btn { min-height: 44px; }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "law-quiz-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:parser": "node tests/parser.test.js",
+    "test:bilingual": "node tests/bilingual.test.js",
+    "test": "npm run test:parser && npm run test:bilingual"
+  }
+}
