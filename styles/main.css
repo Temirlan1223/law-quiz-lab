@@ -153,3 +153,15 @@ button:focus-visible, input:focus-visible + .option-marker { outline: 3px solid 
   .hero, .hero::after, .part-btn.active, .progress-fill::after, .question-container.part-enter .question-card,
   .option.selected, .hint-btn:hover svg, .success-pulse, .confetti-piece { animation: none !important; }
 }
+
+
+/* Three subject cards shown above the four quiz parts. */
+.subject-selector { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.subject-selector .subject-btn { min-height: 82px; }
+.subject-selector .subject-btn .part-label { font-size: 15px; }
+.part-heading { margin-top: 26px; }
+@media (max-width: 600px) {
+  .subject-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .subject-selector .subject-btn { min-height: 72px; }
+  .subject-selector .subject-btn .part-label { font-size: 13px; }
+}

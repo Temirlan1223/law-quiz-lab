@@ -2,29 +2,39 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { QuestionParser } from '../scripts/parser.js';
 
-const source = fs.readFileSync(new URL('../law-questions.txt', import.meta.url), 'utf8');
+const source = fs.readFileSync(new URL('../questions.txt', import.meta.url), 'utf8');
 const parser = new QuestionParser();
-const questions = parser.parseQuestions(source);
-const parts = parser.organizeParts();
+const subjects = [
+  { id: 'finance', tag: 'question1', count: 100, parts: [25, 25, 25, 25] },
+  { id: 'law', tag: 'question2', count: 102, parts: [26, 26, 25, 25] },
+  { id: 'economy', tag: 'question3', count: 99, parts: [25, 25, 25, 24] }
+];
 
-assert.equal(questions.length, 102, 'В правовом разделе должно быть 102 вопроса');
-assert.equal(parts.length, 4, 'Должно быть 4 раздела');
-assert.deepEqual(parts.map(part => part.questions.length), [26, 26, 25, 25]);
+let total = 0;
+for (const subject of subjects) {
+  const questions = parser.parseQuestions(source, subject.tag, subject.id);
+  const parts = parser.organizeParts();
+  const validation = parser.validateStructure();
 
-for (const q of questions) {
-  assert.ok(q.text, 'Пустая формулировка: ' + q.id);
-  assert.ok(q.correctAnswer, 'Нет правильного ответа: ' + q.id);
-  assert.equal(q.variants.length, 5, 'Должно быть 5 вариантов: ' + q.id);
-  assert.ok(q.variants.includes(q.correctAnswer), 'Правильный ответ отсутствует среди вариантов: ' + q.id);
+  assert.equal(questions.length, subject.count, subject.id + ': неверное число вопросов');
+  assert.deepEqual(parts.map(part => part.questions.length), subject.parts, subject.id + ': неверное разбиение на части');
+  assert.equal(validation.valid, true, validation.errors.join('; '));
+
+  for (const question of questions) {
+    assert.ok(question.text, 'Пустая формулировка: ' + question.id);
+    assert.ok(question.correctAnswer, 'Нет правильного ответа: ' + question.id);
+    assert.equal(question.variants.length, 5, 'Должно быть 5 вариантов: ' + question.id);
+    assert.ok(question.variants.includes(question.correctAnswer), 'Правильный ответ отсутствует: ' + question.id);
+  }
+  total += questions.length;
 }
+assert.equal(total, 301, 'Во всех предметах должно быть 301 вопрос');
 
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const app = fs.readFileSync(new URL('../scripts/app.js', import.meta.url), 'utf8');
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(ids).size, ids.length, 'В HTML обнаружены повторяющиеся id');
 const requiredIds = [...app.matchAll(/\$\('#([^']+)'/g)].map(match => match[1]);
-for (const elementId of requiredIds) {
-  assert.ok(ids.includes(elementId), 'Нет элемента #' + elementId + ' в index.html');
-}
-
-console.log('PASS: 102 правовых вопроса; 4 раздела; по 5 вариантов; HTML IDs и app.js selectors согласованы.');
+for (const elementId of requiredIds) assert.ok(ids.includes(elementId), 'Нет элемента #' + elementId + ' в index.html');
+assert.match(app, /subjectSelector/);
+console.log('PASS: 301 вопрос из трёх предметов; варианты ответов, маркеры и HTML-селекторы проверены.');

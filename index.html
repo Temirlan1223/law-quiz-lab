@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="Тренажёр по основам права. Все 102 вопроса правового блока из исходного файла; вопросы и ответы сохранены на казахском языке.">
-  <title>Право — Quiz Lab</title>
+  <meta name="description" content="Интерактивный тест-тренажёр: финансовая грамотность, право и экономика. Все 301 вопрос из исходного файла.">
+  <title>Quiz Lab — три предмета</title>
   <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles/theme.css">
   <link rel="stylesheet" href="./styles/main.css">
@@ -15,14 +15,14 @@
   <link rel="stylesheet" href="./styles/language-switch.css">
 </head>
 <body>
-  <div class="intro-screen" role="status" aria-label="Право Quiz Lab — запуск сайта" aria-live="polite">
+  <div class="intro-screen" role="status" aria-label="Quiz Lab — запуск сайта" aria-live="polite">
     <div class="intro-orbit intro-orbit-one" aria-hidden="true"></div>
     <div class="intro-orbit intro-orbit-two" aria-hidden="true"></div>
     <div class="intro-content">
-      <div class="intro-emblem" aria-hidden="true"><span>LAW</span></div>
-      <p class="intro-kicker">ОСНОВЫ ПРАВА · QUIZ LAB</p>
-      <h1 class="intro-title">LAW <span>QUIZ LAB</span></h1>
-      <p class="intro-subtitle">Интерактивный тренажёр по основам права</p>
+      <div class="intro-emblem" aria-hidden="true"><span>QL</span></div>
+      <p class="intro-kicker">ФИНАНСЫ · ПРАВО · ЭКОНОМИКА · QUIZ LAB</p>
+      <h1 class="intro-title">QUIZ <span>LAB</span></h1>
+      <p class="intro-subtitle">Интерактивная подготовка по трём предметам</p>
       <div class="intro-loader" aria-hidden="true"><span></span></div>
       <div class="intro-footer" aria-hidden="true"><span>САМОСТОЯТЕЛЬНАЯ ПОДГОТОВКА</span><span>01 / 01</span></div>
     </div>
@@ -31,8 +31,8 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">LAW</div>
-        <div class="brand-copy"><strong>LAW · QUIZ LAB</strong><small>Тренажёр по основам права</small></div>
+        <div class="brand-mark">QL</div>
+        <div class="brand-copy"><strong>QUIZ · LAB</strong><small>Тренажёр по трём предметам</small></div>
       </div>
       <div class="topbar-controls">
         <div class="language-switch" role="group" aria-label="Язык интерфейса">
@@ -44,19 +44,24 @@
     </header>
 
     <section class="hero">
-      <span class="eyebrow">Основы права · самостоятельная подготовка</span>
-      <h1>Проверь знания по праву.<br>Пройди все 102 вопроса.</h1>
-      <p>Выбирай вариант ответа, открывай подсказку с правильным вариантом и возвращайся к тесту с того же места. Прогресс сохраняется автоматически. Вопросы и ответы оставлены на казахском, как в исходном файле.</p>
+      <span class="eyebrow">Три предмета · самостоятельная подготовка</span>
+      <h1>Подготовься по трём предметам.<br>В базе 301 вопрос.</h1>
+      <p>Выбери предмет — финансовую грамотность, право или экономику. Все вопросы и ответы сохранены на казахском языке, как в исходном файле. Прогресс каждого предмета сохраняется отдельно.</p>
       <div class="hero-stats">
-        <div class="stat"><strong id="totalCount">102</strong><span>вопросов в базе</span></div>
-        <div class="stat"><strong>4</strong><span>раздела</span></div>
+        <div class="stat"><strong id="totalCount">301</strong><span>вопросов в базе</span></div>
+        <div class="stat"><strong>3</strong><span>предмета</span></div>
         <div class="stat"><strong>5</strong><span>вариантов ответа</span></div>
       </div>
-      <div id="bankInfo" class="footer-note" style="text-align:left;margin-top:15px">В исходном файле 301 вопрос: финансы — 100, право — 102, экономика — 99. Здесь собраны все 102 вопроса по праву.</div>
+      <div id="bankInfo" class="footer-note" style="text-align:left;margin-top:15px">В базе все 301 вопрос из исходного файла: финансы — 100, право — 102, экономика — 99.</div>
     </section>
 
     <div class="section-heading">
-      <div><h2>Выбери раздел</h2><p>Прогресс ответов отображается на каждой карточке</p></div>
+      <div><h2 id="subjectHeading">Выбери предмет</h2><p id="subjectDescription">Все три блока исходного файла: финансовая грамотность, право и экономика.</p></div>
+    </div>
+    <nav class="part-selector subject-selector" id="subjectSelector" aria-label="Выбор предмета"></nav>
+
+    <div class="section-heading part-heading">
+      <div><h2 id="partHeading">Выбери раздел</h2><p id="partDescription">Выбери одну из четырёх частей выбранного предмета.</p></div>
     </div>
     <nav class="part-selector" id="partSelector" aria-label="Выбор раздела теста"></nav>
     <div id="dataNotice" class="data-notice" hidden></div>
@@ -93,7 +98,7 @@
     </nav>
     <div class="loading-state" id="loadingState"><div class="spinner"></div><p>Загружаю вопросы…</p></div>
     <div class="error-state" id="errorState" hidden><p class="error-message"></p></div>
-    <p class="footer-note">Право Quiz Lab · Работает локально и на GitHub Pages · Прогресс хранится в этом браузере</p>
+    <p class="footer-note">Quiz Lab · 3 предмета · Прогресс хранится отдельно для каждого предмета</p>
   </div>
 
   <button class="top-btn" id="topBtn" type="button" aria-label="Наверх"></button>

@@ -1,4 +1,4 @@
-/* Law Quiz Lab — visual theme */
+/* Quiz Lab — visual theme */
 :root {
   --accent: #9b8cff;
   --accent-2: #42dfc1;
@@ -258,3 +258,6 @@ body::before {
   .question-container.card-view .question-text { font-size:18px;margin:12px 0 20px; }
   .question-container.card-view .option { min-height:56px;padding:11px 10px; }
 }
+
+
+@media (min-width:1000px) { .part-selector.subject-selector { grid-template-columns:repeat(3,minmax(0,1fr)); } }
